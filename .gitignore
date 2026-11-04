@@ -1,0 +1,19 @@
+# Xilinx Vivado / Vitis build artifacts
+*.jou
+*.log
+*.str
+*.Xil
+.Xil/
+_ide/
+.vitisWorkspace.json
+*.backup.*
+*.runs/
+*.cache/
+*.hw/
+*.sim/
+*.ip_user_files/
+*.bit
+*.pdi
+
+# Zips duplicate the project directories; keep them on disk, not in history
+*.zip

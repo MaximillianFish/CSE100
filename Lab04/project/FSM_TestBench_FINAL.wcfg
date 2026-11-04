@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="FSM_Test_Bench_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="FSM_Test_Bench" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="4.320001 us"></ZoomEndTime>
+      <Cursor1Time time="4.320000 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="95"></NameColumnWidth>
+      <ValueColumnWidth column_width="73"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="16" />
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/go">
+      <obj_property name="ElementShortName">go</obj_property>
+      <obj_property name="ObjectShortName">go</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/select">
+      <obj_property name="ElementShortName">select</obj_property>
+      <obj_property name="ObjectShortName">select</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/four_secs">
+      <obj_property name="ElementShortName">four_secs</obj_property>
+      <obj_property name="ObjectShortName">four_secs</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/two_secs">
+      <obj_property name="ElementShortName">two_secs</obj_property>
+      <obj_property name="ObjectShortName">two_secs</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/correct">
+      <obj_property name="ElementShortName">correct</obj_property>
+      <obj_property name="ObjectShortName">correct</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/load_t">
+      <obj_property name="ElementShortName">load_t</obj_property>
+      <obj_property name="ObjectShortName">load_t</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/load_r">
+      <obj_property name="ElementShortName">load_r</obj_property>
+      <obj_property name="ObjectShortName">load_r</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/show_t">
+      <obj_property name="ElementShortName">show_t</obj_property>
+      <obj_property name="ObjectShortName">show_t</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/show_r">
+      <obj_property name="ElementShortName">show_r</obj_property>
+      <obj_property name="ObjectShortName">show_r</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/reset_timer">
+      <obj_property name="ElementShortName">reset_timer</obj_property>
+      <obj_property name="ObjectShortName">reset_timer</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/shl">
+      <obj_property name="ElementShortName">shl</obj_property>
+      <obj_property name="ObjectShortName">shl</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/shr">
+      <obj_property name="ElementShortName">shr</obj_property>
+      <obj_property name="ObjectShortName">shr</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/flash_both">
+      <obj_property name="ElementShortName">flash_both</obj_property>
+      <obj_property name="ObjectShortName">flash_both</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/flash_alt">
+      <obj_property name="ElementShortName">flash_alt</obj_property>
+      <obj_property name="ObjectShortName">flash_alt</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/FSM_Test_Bench/state">
+      <obj_property name="ElementShortName">state[6:0]</obj_property>
+      <obj_property name="ObjectShortName">state[6:0]</obj_property>
+   </wvobject>
+</wave_config>
