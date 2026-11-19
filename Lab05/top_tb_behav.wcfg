@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="FSM_Test_Bench_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="FSM_Test_Bench" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="3,175.439 ns"></ZoomEndTime>
+      <Cursor1Time time="7,240.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="162"></NameColumnWidth>
+      <ValueColumnWidth column_width="118"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="30" />
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/go">
+      <obj_property name="ElementShortName">go</obj_property>
+      <obj_property name="ObjectShortName">go</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/pressedL">
+      <obj_property name="ElementShortName">pressedL</obj_property>
+      <obj_property name="ObjectShortName">pressedL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/pressedR">
+      <obj_property name="ElementShortName">pressedR</obj_property>
+      <obj_property name="ObjectShortName">pressedR</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/two_secs">
+      <obj_property name="ElementShortName">two_secs</obj_property>
+      <obj_property name="ObjectShortName">two_secs</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/four_secs">
+      <obj_property name="ElementShortName">four_secs</obj_property>
+      <obj_property name="ObjectShortName">four_secs</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/game_over">
+      <obj_property name="ElementShortName">game_over</obj_property>
+      <obj_property name="ObjectShortName">game_over</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/load_t">
+      <obj_property name="ElementShortName">load_t</obj_property>
+      <obj_property name="ObjectShortName">load_t</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/load_r">
+      <obj_property name="ElementShortName">load_r</obj_property>
+      <obj_property name="ObjectShortName">load_r</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/reset_timer">
+      <obj_property name="ElementShortName">reset_timer</obj_property>
+      <obj_property name="ObjectShortName">reset_timer</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/update">
+      <obj_property name="ElementShortName">update</obj_property>
+      <obj_property name="ObjectShortName">update</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/flash_start">
+      <obj_property name="ElementShortName">flash_start</obj_property>
+      <obj_property name="ObjectShortName">flash_start</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/FSM_Test_Bench/fsm_test/state">
+      <obj_property name="ElementShortName">state[6:0]</obj_property>
+      <obj_property name="ObjectShortName">state[6:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/q_idle">
+      <obj_property name="ElementShortName">q_idle</obj_property>
+      <obj_property name="ObjectShortName">q_idle</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/q_show_t">
+      <obj_property name="ElementShortName">q_show_t</obj_property>
+      <obj_property name="ObjectShortName">q_show_t</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/q_blank">
+      <obj_property name="ElementShortName">q_blank</obj_property>
+      <obj_property name="ObjectShortName">q_blank</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/q_show_r">
+      <obj_property name="ElementShortName">q_show_r</obj_property>
+      <obj_property name="ObjectShortName">q_show_r</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/q_flash">
+      <obj_property name="ElementShortName">q_flash</obj_property>
+      <obj_property name="ObjectShortName">q_flash</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/q_update">
+      <obj_property name="ElementShortName">q_update</obj_property>
+      <obj_property name="ObjectShortName">q_update</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/q_over">
+      <obj_property name="ElementShortName">q_over</obj_property>
+      <obj_property name="ObjectShortName">q_over</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/d_idle">
+      <obj_property name="ElementShortName">d_idle</obj_property>
+      <obj_property name="ObjectShortName">d_idle</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/d_show_t">
+      <obj_property name="ElementShortName">d_show_t</obj_property>
+      <obj_property name="ObjectShortName">d_show_t</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/d_blank">
+      <obj_property name="ElementShortName">d_blank</obj_property>
+      <obj_property name="ObjectShortName">d_blank</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/d_show_r">
+      <obj_property name="ElementShortName">d_show_r</obj_property>
+      <obj_property name="ObjectShortName">d_show_r</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/d_flash">
+      <obj_property name="ElementShortName">d_flash</obj_property>
+      <obj_property name="ObjectShortName">d_flash</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/d_update">
+      <obj_property name="ElementShortName">d_update</obj_property>
+      <obj_property name="ObjectShortName">d_update</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/d_over">
+      <obj_property name="ElementShortName">d_over</obj_property>
+      <obj_property name="ObjectShortName">d_over</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/both_pressed">
+      <obj_property name="ElementShortName">both_pressed</obj_property>
+      <obj_property name="ObjectShortName">both_pressed</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/any_pressed">
+      <obj_property name="ElementShortName">any_pressed</obj_property>
+      <obj_property name="ObjectShortName">any_pressed</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/FSM_Test_Bench/fsm_test/exit_window">
+      <obj_property name="ElementShortName">exit_window</obj_property>
+      <obj_property name="ObjectShortName">exit_window</obj_property>
+   </wvobject>
+</wave_config>

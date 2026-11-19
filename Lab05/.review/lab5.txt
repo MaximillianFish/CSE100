@@ -1,0 +1,294 @@
+                                CSE 100/L Logic Design
+                                      Fall 2026
+
+                                        Lab Assignment 5
+Prelab and Write-Up deadline:
+  • There is no pre-lab assignment and no write-up for this lab assignment.
+Code submission deadlines:
+  • 100% Before the end of your section Thursday, Nov 12th.
+  • 95% Before 11:59pm on Thursday, Nov 12th.
+  • 80% after 11:59PM Thursday, Nov 12th.
+  • 60% after 11:59PM Sunday, Nov 14th.
+  • 40% after 11:59PM Monday, Nov 15th.
+  • 20% after 11:59PM Tuesday, Nov 16th.
+  • 0% after 11:59PM Wednesday, Nov 17th.
+Demo deadline:
+  • Code may be demonstrated until the end of the next lab assignment, Tuesday, December 1st.
+    You must submit before you demo, and the code you submit must be the code you demo. You
+    may be required to download the code from Canvas to demo.
+Academic Integrity Policy:
+
+The Academic Integrity Policy is stated in the syllabus on Canvas. Students are responsible for reading
+the syllabus. Not reading the syllabus is not an excuse for academic misconduct.
+  • Work submitted in CSE 100 must be yours alone. Sharing/sending code, submitting code written
+    by others, and submitting (any) code from generative AI are all violations of academic
+    integrity.
+  • Working together on a whiteboard, on paper, debugging waveforms, explaining concepts and/or
+    examples, is encouraged, as long as no solution code is shared.
+Verilog Operator and Procedural Block Constraints:
+
+In this lab you can use any of the following combinational operators:
+  • All combinational logic must be implemented using only assign statements.
+  • Bit-wise Operators: &, |, ∼, ∧, and ∼ ∧
+  • Concatenation and Replication: {} and {{}}
+  • New: You may use the ternary operator: ?
+Your designs must be synchronous with the system clock specified in the lab. This means:
+  • use only positive edge-triggered flip-flops (FDRE),
+  • not use asynchronous clears or pre-sets of any sequential elements,
+  • connect only the system clock as input to the clock pins of any sequential components,
+  • not connect the system clock as the input to any other logic.
+  • you may not use any procedural blocks in your design (i.e. always@, always ff@, always comb).
+You may only use assign statements and FDREs in your design. Use of disallowed operators or
+procedural blocks will be considered behavioral and will result in a score of 0!
+
+
+      Copyright 2026; Mike Hutton, Computer Science and Engineering, University of California, Santa Cruz
+CSE 100/L Logic Design                                                                              Fall 2026
+
+
+Overview
+In Lab 4 you implemented the single player version of High Low. Lab 4 randomly picked 2 6-bit values
+to compare their values. In Lab 5 you will implement the two-player version of this game. In Lab
+5 you will once again generate the random values T and R, and compare them. However, 2 players
+will be playing the game at the same time. First the random number T will be generated. Then R
+will be generated, the players must choose if R is greater or less then T using switches and buttons.
+Each player will start with 3 points. The game will be over either when a player reaches 6 points or
+when one player, not both, has 0 points.
+
+Game Description
+  1. A Go signal is given (pushbutton btnC is pressed) to start each round.
+  2. In each round, a random 6-bit binary value, the target number T, is generted and displayed on
+     an[3:2].
+  3. After 2 seconds, T will disappear, the segments will remain empty for 2 seconds.
+  4. After the 2 seconds, the second 6-bit random number R will be generated and be displayed on
+     an[1:0].
+  5. Within the next 2 seconds the players must do one of the following:
+
+      (a) Select lower: Set Higher input to low and press the Select button. This indicates that
+          R is less than T.
+      (b) Select higher: Set Higher to high and press the Select button. This indicates that R is
+          greater than T.
+      (c) Do nothing: Do not press the Select. Player skips this round.
+
+  6. Each player has must use their set of buttons and switches to select one of the options.
+  7. At this point, (as soon as both Select buttons are pressed or 2 seconds have passed) there can
+     be 4 outcomes:
+
+      (a) Both correct: Both players were correct; led[15:10] and led[5:0] will flash with the
+           ”Win Pattern” shown in LEDs section
+      (b) Both incorrect: Both players were incorrect; led[15:10] and led[5:0] will flash with
+           the ”Loss Pattern” shown in LEDs section
+      (c) One correct, one incorrect: One of the players was correct, other was wrong; the
+           winning player’s side of LEDs (i.e. led[15:10] for left, led[5:0] for right player) will
+           flash with the ”Win Pattern” and losing player’s side of LEDs will flash with the ”Loss
+           Pattern”
+      (d) One correct: One of the players was correct, the other did not press Select; the winning
+           player’s side of LEDs will flash with the ”Win Pattern”, the other player’s LEDs will remain
+           lit
+      (e) One incorrect: One of the players was incorrect, the other player did not press Select;
+           the losing player’s side of LEDs will flash with the ”Lose Pattern”, the other player’s LEDs
+           will remain lit
+       (f) No action: Neither of the players pressed Select; LEDs will not flash, round is immedi-
+           ately over
+
+  8. In any of these cases except No action the LEDs flash for 4 seconds. (Unlike Lab 4, 7-segment
+     display does not flash)
+  9. After 4 seconds, depending on the outcome, LEDs which indicate the score will be updated:
+
+      (a) Both correct: No additional LED will turn on
+      (b) Both incorrect: An LED will be turned off for both players
+
+
+                                                      2
+      Copyright 2026; Mike Hutton, Computer Science and Engineering, University of California, Santa Cruz
+CSE 100/L Logic Design                                                                              Fall 2026
+
+
+      (c) One correct, one incorrect: An additional LED for the winning player’s side will be
+           turned on. An LED for the losing player’s side will turn off.
+      (d) One correct: An additional LED for the winning player’s side will be turned on
+      (e) One incorrect: An LED for the losing player’s side will be turned off
+       (f) No action: The LEDs will not change
+
+           When R == T, neither option is correct, the players should not press Select.
+
+ 10. At this point, the game may be over depending on the player points. The game is over under 2
+     conditions:
+
+      (a) One player has reached 6 points. (Note that it is not possible for both players to reach 6
+          points)
+      (b) One player has reached 0 points. This does not apply if both players reach 0 points. The
+          game will continue until one player gains a point
+
+ 11. If the game is over, all the digits in the 7-segment display will only have their dp segment on
+ 12. If the game is not over, the segments will be blank and a new round can be started by pressing
+     Go.
+
+On the BASYS3 board,
+
+  • btnC will be used as the Go signal.
+  • btnR will be used as the Select signal for the right player
+  • btnL will be used as the Select signal for the left player
+  • btnD will be used for the greset
+  • qsec will be provided by qsec clks.v, which is high for one clock cycle every 1/4 of a second.
+    The signal qsec should NOT be used as a clock. It can be connected to clock enable inputs
+    possibly with other logic to control the rate at which a counter advances, and to a counter to
+    make a score flash.
+  • sw[0] will be used as the Higher signal for the right player
+  • sw[15] will be used as the Higher signal for the left player
+
+There are also some cheat switches (Not optional, required):
+
+  • When switch sw[8] is high, set R to T+1
+  • When switch sw[7], is high set R to T-1
+  • When switch sw[6] is high, set R to T
+
+We will not provide a top level diagram this time. You should make your own.
+
+LEDs
+In Lab 5, flashing LEDs will be used to show the winning and losing players. There are two patterns
+LEDs can flash in. A ”Winning Pattern” and a ”Losing Pattern”.
+The ”Winning Pattern” is shown in the figure below. The already lit LEDs will turn off sequentially.
+For right player, the LEDs will turn off from left ot right and the opposite way for left player. The
+unlit LED moves every quarter second. The pattern repeats after LED reaches the last LED. The
+total duration of the pattern will not change depending on how many points the player has. Check
+out the example bitstream to see what this looks like on the FPGA.
+
+
+
+
+                                                      3
+      Copyright 2026; Mike Hutton, Computer Science and Engineering, University of California, Santa Cruz
+CSE 100/L Logic Design                                                                               Fall 2026
+
+
+
+                          L5          L4         L3          L2          L1         L0
+
+                          L5          L4         L3          L2          L1         L0 2qsec
+
+                          L5          L4         L3          L2          L1         L0 qsec
+          qsec
+                          L5          L4         L3          L2          L1         L0 qsec
+
+                                                     …
+                                                                                            2qsec
+                          L5          L4         L3          L2          L1         L0
+
+Figure 1: Right player’s Winning Pattern. In this example the player has 5 points. Notice how there
+is a 2 qsec delay between the first and second row; this is only becuase the player has 5 points.
+
+
+The ”Losing Pattern” is show in the figure below. In this pattern the lit LEDs flash in unison every
+quarter seconds.
+
+
+
+                     L5         L4         L3          L2         L1         L0
+
+                     L5         L4         L3          L2         L1         L0 qsec
+
+                                 Figure 2: Right player’s Losing Pattern.
+
+
+
+
+Tips
+  • Most of the components you used for Lab 4 can be reused. The exceptions are the state machine
+    and the LED shifter.
+
+         – You can make a 6-bit shifter that initiallizes with 3 1’s and use two instances of it, one for
+           each player. (You will need to manually reverse the output of one of them.)
+         – To generate the flashing patterns, think of how you can generate the pattern for the full
+           points (6 points) case first. Then you can figure out how to apply it to partial points case.
+
+
+                                                       4
+       Copyright 2026; Mike Hutton, Computer Science and Engineering, University of California, Santa Cruz
+CSE 100/L Logic Design                                                                             Fall 2026
+
+
+       – You can implement the ”Winning Pattern” very easily by modifying one of your older
+         modules. Which module produces a similar pattern?
+
+  • Your state machine does not need to remember the score, nor which player pressed first, nor
+    which player won. Is there another way you can remember them?
+  • Getting a state machine right usually requires several iterations. It is likely that in demonstrating
+    your design the TA will discover some case that is not properly handled. Often changes to the
+    state machine are not simple. A complete redesign may be necessary. Trying to patch it by
+    changing one signal here or there, or inserting a gate/FF, or more, almost always makes things
+    worse. Please leave yourself enough time. Hurrying will introduce more bugs that you will need
+    to hunt down. It is strongly suggested that your entire design be entered and simulating before
+    your second section.
+
+
+
+
+                                                     5
+     Copyright 2026; Mike Hutton, Computer Science and Engineering, University of California, Santa Cruz
+CSE 100/L Logic Design                                                                             Fall 2026
+
+
+Recommended Design Procedure
+  1. Read all of the instructions below before beginning any design.
+  2. Draw a state diagram for your state machine, obtain the next state and output logic equations.
+     You’ll want to use one-hot encoding.
+  3. Enter the logic for your next state and output equations using the assign statement and provide
+     flip-flops to hold the present state. Remember that the global reset will reset all flip-flops. Make
+     sure this will put your state machine into its desired initial state.
+  4. Simulate your state machine. Your testbench should cover every possible round outcome.
+  5. Download the qsec clks.v file, from Canvas, into your project directory.
+  6. In the Vivado Project Manager, add it to your project. Make sure you select the option to copy
+     it into your project.
+  7. Add an instance of the module qsec clks. The signal clkin is your system clock. The signal
+     digsel should be used to advance the Ring Counter for the 7-segment displays; it should not
+     be used as a clock!!! The signal qsec is high for one clock cycle each 1/4 second (4 times per
+     second) and should be used to decrement a Time Counter; it should not be used as a clock!!!
+
+     Below is an example instantiation of qsec clks:
+           qsec_clks slowit (
+               .clkin(clkin),
+               .greset(btnD),
+               .clk(clk),
+               .digsel(digsel),
+               .qsec(qsec));
+  8. Simulate your entire design. You will need to implement a clock in your test fixture. The signals
+     qsec and digsel will be high every 16th cycle of clkin during simulation. They are much faster
+     during simulation than when implemented so that less time must elapse during simulation. You
+     should simulate until the signals from your timer go high to make sure your State Machine and
+     timer are working properly together.
+  9. Implement your design, configure the FPGA and demonstrate your design to the TA.
+ 10. Remember to archive your project. Files left on the PC are not 100% guaranteed to reappear
+     when you login next time.
+ 11. Submit your archive of the exact project used in your demonstration to the “Lab
+     Assignment 5: Demo and Code Submission” assignment in Canvas.
+ 12. Important Please remember to turn off the power to the BASYS3 board when you are done.
+
+
+
+
+                                                     6
+     Copyright 2026; Mike Hutton, Computer Science and Engineering, University of California, Santa Cruz
+CSE 100/L Logic Design                                                                              Fall 2026
+
+
+Rubric & Demo
+There is no partial credit for this lab. All students must completely satisfy the lab description.
+For the demo, you are REQUIRED to have the following:
+
+  • Working, generated bitstream. Make sure your bitstream is up to date before submission. You
+    shouldn’t need to generate it again during the demo.
+  • Testbench of your state machine that covers every round outcome. (All cases in Game De-
+    scription 7-a-f, as well as the game over case). This needs to be present in the archived
+    submission.
+  • Testbench of your top module with at least one full round.
+  • State transition diagram
+  • Your lab notebook
+  • Your FPGA
+
+
+
+
+                                                      7
+      Copyright 2026; Mike Hutton, Computer Science and Engineering, University of California, Santa Cruz
+
