@@ -75,7 +75,7 @@ module VGA_Timing(
 // colorOut
     //takes in the color in from the VGA drawing file (which determines color for next pixel) and pushes it for the current pixel
     // gates the color so its only drawing in the visible region
-    nextInActive ? 0 : colorIn[0]
+    
     FDRE #(.INIT(1'b0)) colorOutFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[0] & nextInActive), .Q(colorOut[0]));
     FDRE #(.INIT(1'b0)) colorOutFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[1] & nextInActive), .Q(colorOut[1]));
     FDRE #(.INIT(1'b0)) colorOutFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[2] & nextInActive), .Q(colorOut[2]));
