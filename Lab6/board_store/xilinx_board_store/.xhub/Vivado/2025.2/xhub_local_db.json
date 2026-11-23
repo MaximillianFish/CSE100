@@ -1,0 +1,24 @@
+{
+    "xhub": {
+        "product": "Vivado",
+        "release": "2025.2",
+        "xstores": [
+            {
+                "name": "xilinx_board_store",
+                "display_name": "XilinxBoardStore",
+                "root": "XilinxBoardStore",
+                "description": "Store for custom boards by Xilinx and Other Vendors",
+                "url": "https://github.com/Xilinx/XilinxBoardStore.git",
+                "store_type": "board",
+                "catalog_file": "catalog/xstore.json",
+                "branch": "2025.2",
+                "script_root": "support",
+                "item_root": "boards",
+                "user_repository": false,
+                "items": []
+            }
+        ],
+        "_major": "1",
+        "_minor": "1"
+    }
+}

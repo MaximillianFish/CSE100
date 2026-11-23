@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="test_lab6_sync_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="test_lab6_sync" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000000 ms"></ZoomStartTime>
+      <ZoomEndTime time="6.902255640 ms"></ZoomEndTime>
+      <Cursor1Time time="0.000000000 ms"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="162"></NameColumnWidth>
+      <ValueColumnWidth column_width="118"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="39" />
+   <wvobject type="array" fp_name="/test_lab6_sync/GUT/SERRORS">
+      <obj_property name="ElementShortName">SERRORS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">SERRORS[31:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/RUT/RGBERRORS">
+      <obj_property name="ElementShortName">RGBERRORS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">RGBERRORS[31:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/btnC">
+      <obj_property name="ElementShortName">btnC</obj_property>
+      <obj_property name="ObjectShortName">btnC</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/btnD">
+      <obj_property name="ElementShortName">btnD</obj_property>
+      <obj_property name="ObjectShortName">btnD</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/btnU">
+      <obj_property name="ElementShortName">btnU</obj_property>
+      <obj_property name="ObjectShortName">btnU</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/btnL">
+      <obj_property name="ElementShortName">btnL</obj_property>
+      <obj_property name="ObjectShortName">btnL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/btnR">
+      <obj_property name="ElementShortName">btnR</obj_property>
+      <obj_property name="ObjectShortName">btnR</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/sw">
+      <obj_property name="ElementShortName">sw[15:0]</obj_property>
+      <obj_property name="ObjectShortName">sw[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/clkin">
+      <obj_property name="ElementShortName">clkin</obj_property>
+      <obj_property name="ObjectShortName">clkin</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/greset">
+      <obj_property name="ElementShortName">greset</obj_property>
+      <obj_property name="ObjectShortName">greset</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/an">
+      <obj_property name="ElementShortName">an[3:0]</obj_property>
+      <obj_property name="ObjectShortName">an[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/dp">
+      <obj_property name="ElementShortName">dp</obj_property>
+      <obj_property name="ObjectShortName">dp</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/seg">
+      <obj_property name="ElementShortName">seg[6:0]</obj_property>
+      <obj_property name="ObjectShortName">seg[6:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/led">
+      <obj_property name="ElementShortName">led[15:0]</obj_property>
+      <obj_property name="ObjectShortName">led[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/HS">
+      <obj_property name="ElementShortName">HS</obj_property>
+      <obj_property name="ObjectShortName">HS</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/vgaBlue">
+      <obj_property name="ElementShortName">vgaBlue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">vgaBlue[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/vgaGreen">
+      <obj_property name="ElementShortName">vgaGreen[3:0]</obj_property>
+      <obj_property name="ObjectShortName">vgaGreen[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/vgaRed">
+      <obj_property name="ElementShortName">vgaRed[3:0]</obj_property>
+      <obj_property name="ObjectShortName">vgaRed[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/VS">
+      <obj_property name="ElementShortName">VS</obj_property>
+      <obj_property name="ObjectShortName">VS</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/oops">
+      <obj_property name="ElementShortName">oops</obj_property>
+      <obj_property name="ObjectShortName">oops</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/rgb_oops">
+      <obj_property name="ElementShortName">rgb_oops</obj_property>
+      <obj_property name="ObjectShortName">rgb_oops</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/good_HS">
+      <obj_property name="ElementShortName">good_HS</obj_property>
+      <obj_property name="ObjectShortName">good_HS</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/good_VS">
+      <obj_property name="ElementShortName">good_VS</obj_property>
+      <obj_property name="ObjectShortName">good_VS</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/activeH">
+      <obj_property name="ElementShortName">activeH</obj_property>
+      <obj_property name="ObjectShortName">activeH</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/activeV">
+      <obj_property name="ElementShortName">activeV</obj_property>
+      <obj_property name="ObjectShortName">activeV</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/frames_active">
+      <obj_property name="ElementShortName">frames_active</obj_property>
+      <obj_property name="ObjectShortName">frames_active</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/bmp_header">
+      <obj_property name="ElementShortName">bmp_header[0:53][7:0]</obj_property>
+      <obj_property name="ObjectShortName">bmp_header[0:53][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/i">
+      <obj_property name="ElementShortName">i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/j">
+      <obj_property name="ElementShortName">j[31:0]</obj_property>
+      <obj_property name="ObjectShortName">j[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/index">
+      <obj_property name="ElementShortName">index[31:0]</obj_property>
+      <obj_property name="ObjectShortName">index[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/file">
+      <obj_property name="ElementShortName">file[31:0]</obj_property>
+      <obj_property name="ObjectShortName">file[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/frame_cnt">
+      <obj_property name="ElementShortName">frame_cnt[31:0]</obj_property>
+      <obj_property name="ObjectShortName">frame_cnt[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/file_str">
+      <obj_property name="ElementShortName">file_str[200:0]</obj_property>
+      <obj_property name="ObjectShortName">file_str[200:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/NUM_FRAMES">
+      <obj_property name="ElementShortName">NUM_FRAMES[31:0]</obj_property>
+      <obj_property name="ObjectShortName">NUM_FRAMES[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/PERIOD">
+      <obj_property name="ElementShortName">PERIOD[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PERIOD[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="other" fp_name="/test_lab6_sync/DUTY_CYCLE">
+      <obj_property name="ElementShortName">DUTY_CYCLE</obj_property>
+      <obj_property name="ObjectShortName">DUTY_CYCLE</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/OFFSET">
+      <obj_property name="ElementShortName">OFFSET[31:0]</obj_property>
+      <obj_property name="ObjectShortName">OFFSET[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/WIDTH">
+      <obj_property name="ElementShortName">WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/HEIGHT">
+      <obj_property name="ElementShortName">HEIGHT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">HEIGHT[31:0]</obj_property>
+   </wvobject>
+</wave_config>
