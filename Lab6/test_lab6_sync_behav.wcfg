@@ -11,24 +11,46 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0.000000000 ms"></ZoomStartTime>
-      <ZoomEndTime time="6.902255640 ms"></ZoomEndTime>
-      <Cursor1Time time="0.000000000 ms"></Cursor1Time>
+      <ZoomStartTime time="16,999,842.295 ns"></ZoomStartTime>
+      <ZoomEndTime time="17,000,031.541 ns"></ZoomEndTime>
+      <Cursor1Time time="17,000,000.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="162"></NameColumnWidth>
-      <ValueColumnWidth column_width="118"></ValueColumnWidth>
+      <ValueColumnWidth column_width="113"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="39" />
+   <WVObjectSize size="41" />
+   <wave_markers>
+      <marker label="" time="27792000" />
+   </wave_markers>
    <wvobject type="array" fp_name="/test_lab6_sync/GUT/SERRORS">
       <obj_property name="ElementShortName">SERRORS[31:0]</obj_property>
       <obj_property name="ObjectShortName">SERRORS[31:0]</obj_property>
       <obj_property name="isExpanded"></obj_property>
    </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/HS">
+      <obj_property name="ElementShortName">HS</obj_property>
+      <obj_property name="ObjectShortName">HS</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/UUT/VGA_Timing/HSync">
+      <obj_property name="ElementShortName">HSync</obj_property>
+      <obj_property name="ObjectShortName">HSync</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/VS">
+      <obj_property name="ElementShortName">VS</obj_property>
+      <obj_property name="ObjectShortName">VS</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/UUT/VGA_Timing/VSync">
+      <obj_property name="ElementShortName">VSync</obj_property>
+      <obj_property name="ObjectShortName">VSync</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/clkin">
+      <obj_property name="ElementShortName">clkin</obj_property>
+      <obj_property name="ObjectShortName">clkin</obj_property>
+   </wvobject>
    <wvobject type="array" fp_name="/test_lab6_sync/RUT/RGBERRORS">
       <obj_property name="ElementShortName">RGBERRORS[31:0]</obj_property>
       <obj_property name="ObjectShortName">RGBERRORS[31:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject type="logic" fp_name="/test_lab6_sync/btnC">
       <obj_property name="ElementShortName">btnC</obj_property>
@@ -54,10 +76,6 @@
       <obj_property name="ElementShortName">sw[15:0]</obj_property>
       <obj_property name="ObjectShortName">sw[15:0]</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="/test_lab6_sync/clkin">
-      <obj_property name="ElementShortName">clkin</obj_property>
-      <obj_property name="ObjectShortName">clkin</obj_property>
-   </wvobject>
    <wvobject type="logic" fp_name="/test_lab6_sync/greset">
       <obj_property name="ElementShortName">greset</obj_property>
       <obj_property name="ObjectShortName">greset</obj_property>
@@ -78,10 +96,6 @@
       <obj_property name="ElementShortName">led[15:0]</obj_property>
       <obj_property name="ObjectShortName">led[15:0]</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="/test_lab6_sync/HS">
-      <obj_property name="ElementShortName">HS</obj_property>
-      <obj_property name="ObjectShortName">HS</obj_property>
-   </wvobject>
    <wvobject type="array" fp_name="/test_lab6_sync/vgaBlue">
       <obj_property name="ElementShortName">vgaBlue[3:0]</obj_property>
       <obj_property name="ObjectShortName">vgaBlue[3:0]</obj_property>
@@ -93,10 +107,6 @@
    <wvobject type="array" fp_name="/test_lab6_sync/vgaRed">
       <obj_property name="ElementShortName">vgaRed[3:0]</obj_property>
       <obj_property name="ObjectShortName">vgaRed[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/test_lab6_sync/VS">
-      <obj_property name="ElementShortName">VS</obj_property>
-      <obj_property name="ObjectShortName">VS</obj_property>
    </wvobject>
    <wvobject type="logic" fp_name="/test_lab6_sync/oops">
       <obj_property name="ElementShortName">oops</obj_property>

@@ -55,8 +55,8 @@ module VGA_Timing(
     assign VsyncBottom = 490;
     assign HsyncLeft = 655;
     assign HsyncRight = 750;
-    assign VSyncD = ~( (VNext>=VsyncTop) & (VNext<=VsyncBottom) );
-    assign HSyncD = ~( (HNext>=HsyncLeft) & (HNext<=HsyncRight) );
+    assign VSyncD = ~( (currentV>=VsyncTop) & (currentV<=VsyncBottom) );
+    assign HSyncD = ~( (currentH>=HsyncLeft) & (currentH<=HsyncRight) );
     //FF's to make syncronous
     FDRE #(.INIT(1'b1)) VSyncFF (.C(clk), .R(1'b0), .CE(1'b1), .D(VSyncD), .Q(VSync));
     FDRE #(.INIT(1'b1)) HSyncFF (.C(clk), .R(1'b0), .CE(1'b1), .D(HSyncD), .Q(HSync));
@@ -76,18 +76,18 @@ module VGA_Timing(
     //takes in the color in from the VGA drawing file (which determines color for next pixel) and pushes it for the current pixel
     // gates the color so its only drawing in the visible region
     
-    FDRE #(.INIT(1'b0)) colorOutFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[0] & nextInActive), .Q(colorOut[0]));
-    FDRE #(.INIT(1'b0)) colorOutFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[1] & nextInActive), .Q(colorOut[1]));
-    FDRE #(.INIT(1'b0)) colorOutFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[2] & nextInActive), .Q(colorOut[2]));
-    FDRE #(.INIT(1'b0)) colorOutFF3 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[3] & nextInActive), .Q(colorOut[3]));
-    FDRE #(.INIT(1'b0)) colorOutFF4 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[4] & nextInActive), .Q(colorOut[4]));
-    FDRE #(.INIT(1'b0)) colorOutFF5 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[5] & nextInActive), .Q(colorOut[5]));
-    FDRE #(.INIT(1'b0)) colorOutFF6 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[6] & nextInActive), .Q(colorOut[6]));
-    FDRE #(.INIT(1'b0)) colorOutFF7 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[7] & nextInActive), .Q(colorOut[7]));
-    FDRE #(.INIT(1'b0)) colorOutFF8 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[8] & nextInActive), .Q(colorOut[8]));
-    FDRE #(.INIT(1'b0)) colorOutFF9 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[9] & nextInActive), .Q(colorOut[9]));
-    FDRE #(.INIT(1'b0)) colorOutFF10 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[10] & nextInActive), .Q(colorOut[10]));
-    FDRE #(.INIT(1'b0)) colorOutFF11 (.C(clk), .R(1'b0), .CE(1'b1), .D(colorIn[11] & nextInActive), .Q(colorOut[11]));
+    FDRE #(.INIT(1'b0)) colorOutFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[0] : 1'b0), .Q(colorOut[0]));
+    FDRE #(.INIT(1'b0)) colorOutFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[1] : 1'b0), .Q(colorOut[1]));
+    FDRE #(.INIT(1'b0)) colorOutFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[2] : 1'b0), .Q(colorOut[2]));
+    FDRE #(.INIT(1'b0)) colorOutFF3 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[3] : 1'b0), .Q(colorOut[3]));
+    FDRE #(.INIT(1'b0)) colorOutFF4 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[4] : 1'b0), .Q(colorOut[4]));
+    FDRE #(.INIT(1'b0)) colorOutFF5 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[5] : 1'b0), .Q(colorOut[5]));
+    FDRE #(.INIT(1'b0)) colorOutFF6 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[6] : 1'b0), .Q(colorOut[6]));
+    FDRE #(.INIT(1'b0)) colorOutFF7 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[7] : 1'b0), .Q(colorOut[7]));
+    FDRE #(.INIT(1'b0)) colorOutFF8 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[8] : 1'b0), .Q(colorOut[8]));
+    FDRE #(.INIT(1'b0)) colorOutFF9 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[9] : 1'b0), .Q(colorOut[9]));
+    FDRE #(.INIT(1'b0)) colorOutFF10 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[10] : 1'b0), .Q(colorOut[10]));
+    FDRE #(.INIT(1'b0)) colorOutFF11 (.C(clk), .R(1'b0), .CE(1'b1), .D(nextInActive ? colorIn[11] : 1'b0), .Q(colorOut[11]));
 
     
     
