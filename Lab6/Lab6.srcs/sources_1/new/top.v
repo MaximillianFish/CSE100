@@ -134,19 +134,19 @@ module top(
         .hitGround());
         
         //ripeness, visible, appleYPos, caught, hitGround all need to be unique to each apple. 
-    apple apple1(
-        .clk(clk), 
-        .frameStart(frameStart), 
-        .startFall(btnD),
-        .gameStatus(2'b01), //fill with actual game status from FSM later
-        .playerXPos(playerXPos), 
-        .appleXPos(middleLeftApple),
-        .appleStartYPos(appleRowTop),
-        .appleYPos(appleYPos), 
-        .ripeness(appleRipeness),
-        .visible(appleVisible),
-        .caught(), 
-        .hitGround());
+//    apple apple1(
+//        .clk(clk), 
+//        .frameStart(frameStart), 
+//        .startFall(btnD),
+//        .gameStatus(2'b01), //fill with actual game status from FSM later
+//        .playerXPos(playerXPos), 
+//        .appleXPos(middleLeftApple),
+//        .appleStartYPos(appleRowTop),
+//        .appleYPos(appleYPos), 
+//        .ripeness(appleRipeness),
+//        .visible(appleVisible),
+//        .caught(), 
+//        .hitGround());
     
     
     

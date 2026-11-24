@@ -61,11 +61,11 @@ module apple(
                        ((phase == flashPhase) & tick & (flashCount == 0)) ? ripePhase : //flashing phase and done flashing, start ripening
                        phase; //no phase transition
     //incrementing YPos with each frame as its falling
-    assign appleYNext = resetApple ? appleStartYPos : //if reset bring apple back to initial Y pos
+    assign appleYNext = (resetApple & tick) ? appleStartYPos : //if reset bring apple back to initial Y pos
                         ((phase == fallPhase) & tick) ? appleY + 10'd1 : //if falling and theres a tick, increment position down by 1
                          appleY; //otherwise stay in same place
     //incrementing ripeness with each frame
-    assign ripenessNext = resetApple ? 8'd0 : //if apple is reset the ripeness goes back to 0
+    assign ripenessNext = (resetApple & tick) ? 8'd0 : //if apple is reset the ripeness goes back to 0
                           ((phase == ripePhase) & tick & ~ripe) ? ripenessCount + 8'd1 : //if ripening but not fully ripe, increment ripeness
                           ripenessCount; //otherwise stay the same ripeness
     //incrementing flashing
@@ -76,9 +76,10 @@ module apple(
                    
 // FFs: phase is 2 wide, appleY is 10 wide, ripeness is 8 wide, flash is 7 wide
 // INIT: phase=00, appleY=d160, ripeness=0, flash=0
+    //phase
     FDRE #(.INIT(1'b0)) phaseFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(phaseNext[0]), .Q(phase[0]));
     FDRE #(.INIT(1'b0)) phaseFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(phaseNext[1]), .Q(phase[1]));
-
+    //appleY
     FDRE #(.INIT(1'b0)) appleYFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(appleYNext[0]), .Q(appleY[0]));
     FDRE #(.INIT(1'b0)) appleYFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(appleYNext[1]), .Q(appleY[1]));
     FDRE #(.INIT(1'b0)) appleYFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(appleYNext[2]), .Q(appleY[2]));
@@ -89,7 +90,7 @@ module apple(
     FDRE #(.INIT(1'b1)) appleYFF7 (.C(clk), .R(1'b0), .CE(1'b1), .D(appleYNext[7]), .Q(appleY[7]));
     FDRE #(.INIT(1'b0)) appleYFF8 (.C(clk), .R(1'b0), .CE(1'b1), .D(appleYNext[8]), .Q(appleY[8]));
     FDRE #(.INIT(1'b0)) appleYFF9 (.C(clk), .R(1'b0), .CE(1'b1), .D(appleYNext[9]), .Q(appleY[9]));
-
+    //ripenessCounter
     FDRE #(.INIT(1'b0)) ripenessFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(ripenessNext[0]), .Q(ripenessCount[0]));
     FDRE #(.INIT(1'b0)) ripenessFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(ripenessNext[1]), .Q(ripenessCount[1]));
     FDRE #(.INIT(1'b0)) ripenessFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(ripenessNext[2]), .Q(ripenessCount[2]));
@@ -98,7 +99,7 @@ module apple(
     FDRE #(.INIT(1'b0)) ripenessFF5 (.C(clk), .R(1'b0), .CE(1'b1), .D(ripenessNext[5]), .Q(ripenessCount[5]));
     FDRE #(.INIT(1'b0)) ripenessFF6 (.C(clk), .R(1'b0), .CE(1'b1), .D(ripenessNext[6]), .Q(ripenessCount[6]));
     FDRE #(.INIT(1'b0)) ripenessFF7 (.C(clk), .R(1'b0), .CE(1'b1), .D(ripenessNext[7]), .Q(ripenessCount[7]));
-
+    //flashCounter
     FDRE #(.INIT(1'b0)) flashFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(flashNext[0]), .Q(flashCount[0]));
     FDRE #(.INIT(1'b0)) flashFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(flashNext[1]), .Q(flashCount[1]));
     FDRE #(.INIT(1'b0)) flashFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(flashNext[2]), .Q(flashCount[2]));
