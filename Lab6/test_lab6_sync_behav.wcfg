@@ -11,18 +11,18 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="15,351.982615 us"></ZoomStartTime>
-      <ZoomEndTime time="15,396.550513 us"></ZoomEndTime>
+      <ZoomStartTime time="280.330000 us"></ZoomStartTime>
+      <ZoomEndTime time="329.832273 us"></ZoomEndTime>
       <Cursor1Time time="17,000.000000 us"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="79"></NameColumnWidth>
-      <ValueColumnWidth column_width="75"></ValueColumnWidth>
+      <NameColumnWidth column_width="161"></NameColumnWidth>
+      <ValueColumnWidth column_width="154"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="47" />
    <wave_markers>
       <marker label="" time="33592000" />
-      <marker label="" time="33585782" />
+      <marker label="" time="635222100" />
    </wave_markers>
    <wvobject type="array" fp_name="/test_lab6_sync/GUT/SERRORS">
       <obj_property name="ElementShortName">SERRORS[31:0]</obj_property>

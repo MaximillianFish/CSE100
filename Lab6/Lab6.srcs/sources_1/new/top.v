@@ -19,15 +19,17 @@ module top(
     //digsel is only for ringcounter
     labVGA_clks not_so_slow (.clkin(clkin), .greset(btnU), .clk(clk), .digsel(digsel));
     
+   
     
-// VGA_timing
+// FULL VGA DISPLAY    
     wire [9:0] currentX, currentY, nextX, nextY;
-    wire [11:0] currentPixelColor;
+    wire [11:0] currentPixelColor, colorToScreen;
     wire inActive, frameStart;
     
+// VGA_timing
     VGA_Timing VGA_Timing(
         .clk(clk),
-        .colorIn(12'hF0B), //temporarly constant for testing sake
+        .colorIn(colorToScreen), //temporarly constant for testing sake
         .currentV(currentY),
         .currentH(currentX),
         .VNext(nextY),
@@ -44,6 +46,16 @@ module top(
     assign vgaBlue = currentPixelColor[11:8]; //last 4 bits
     
     
+// VGA_Drawing
+    VGA_Drawing Drawing(
+    .clk(clk),
+    .nextXPos(nextX), 
+    .nextYPos(nextY),
+//    .playerXPos(playerXPos),
+//    .appleYPos(appleYPos), 
+//    .appleColor(appleColor),
+//    .appleVisible(appleVisible),
+    .colorToScreen(colorToScreen));    
     
     
     
