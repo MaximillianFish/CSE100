@@ -17,7 +17,7 @@ module top(
     wire [1:0] gameStatus;
     wire [3:0] playerSize, borderWidth, groundHeight, appleSize;
     wire [9:0] visibleScreenWidth, visibleScreenHeight;
-    wire clk, digsel;
+    wire clk, digsel, frameStart;
     
     assign borderWidth = 4'd8; //width of borders
     assign groundHeight = 4'd12; //height of ground above border
@@ -50,28 +50,39 @@ module top(
     assign rightApple = 10'd300;
     assign appleRowXOffset = 10'd60;
 
+// Clock, used for everything. VGAclks as described by the manual
+    //clk is now 25Mhz
+    //digsel is only for ringcounter
+    labVGA_clks not_so_slow (.clkin(clkin), .greset(btnU), .clk(clk), .digsel(digsel));
+
+
+
+//Picker for the apples, just lab4's LFSR with the speed restricted to once per frame, not full 25MHz
+    wire [7:0] picked;
+    picker picker(
+        .clk(clk), 
+        .frameStart(frameStart),
+        .picked(picked)
+        );
+
+
 // FSM running a lot of the timing for the game mechanics
     FSM FSM(
         .clk(clk),
         .btnC(btnC),
         .frameStart(frameStart),
         .lives(lives), // TIE THIS INTO SCOREBOARD WHEN FINISHED
-        .picked(), //TIE THIS INTO PICKER WHEN FINISHED
+        .picked(picked),
         .gameStatus(gameStatus),
         .startFall(startFallS) //TIE THIS TO THE 8 APPLES BELOW WHEN THEY ARE PRESENT
     );
     
     
-// VGAclks as described by the manual
-    //clk is now 25Mhz
-    //digsel is only for ringcounter
-    labVGA_clks not_so_slow (.clkin(clkin), .greset(btnU), .clk(clk), .digsel(digsel));
-    
  
 // FULL VGA DISPLAY    
         wire [9:0] currentX, currentY, nextX, nextY;
         wire [11:0] currentPixelColor, colorToScreen;
-        wire inActive, frameStart;
+        wire inActive;
         
     // VGA_timing
         VGA_Timing VGA_Timing(
