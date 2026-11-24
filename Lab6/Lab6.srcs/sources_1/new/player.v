@@ -1,8 +1,6 @@
 `timescale 1ns / 1ps
 
 
-
-
 module player(
     input clk, btnL, btnR, frameStart,
     input [1:0] gameStatus,
@@ -17,15 +15,17 @@ module player(
     wire [9:0] playerXPosConditional;
     wire [9:0] incrementingPos;
     wire [9:0] decrementingPos;
-    wire playerXPosWithinBorder;
+    wire canMoveRight, canMoveLeft;
     
-    assign playerXPosWithinBorder = ~( (playerXPos >= (visibleScreenWidth-borderWidth-playerSize)) | (playerXPos <= borderWidth) );
-    assign incrementingPos = (playerXPosWithinBorder) ? (playerXPos + 1) : playerXPos; //becuase of the border check, the + never exceeds bus width
-    assign decrementingPos = (playerXPosWithinBorder) ? (playerXPos - 1) : playerXPos; //becuase of the border check, the - never exceeds bus width
+    assign canMoveRight = (playerXPos < (visibleScreenWidth - borderWidth - playerSize)); 
+    assign canMoveLeft  = (playerXPos > borderWidth);
+    assign incrementingPos = canMoveRight ? (playerXPos + 1) : playerXPos; //becuase of the border check, the + never exceeds bus width
+    assign decrementingPos = canMoveLeft ? (playerXPos - 1) : playerXPos; //becuase of the border check, the - never exceeds bus width
+
     
     
             //############################################# This clamps movement in both directions when hit wall, need to free one direction###########################
-    assign playerXPosConditional = (gameStatus == 0) ? 10'd300 : //defaulting to x=300 if in paused state
+    assign playerXPosConditional = (gameStatus == 0) ? 10'd300 : //defaulting to x=300 if in paused state (this happens after 1 clock cycle)
                                    btnR ? incrementingPos : //checks if btnL is pressed
                                    btnL ? decrementingPos : //checks if btnR is pressed
                                    playerXPos; //stays put if nothing was pressed
