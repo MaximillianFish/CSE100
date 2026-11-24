@@ -14,8 +14,10 @@ module top(
     
 // All of the major varaibles
     //wire 
+    wire [1:0] gameStatus;
     wire [3:0] playerSize, borderWidth, groundHeight, appleSize;
     wire [9:0] visibleScreenWidth, visibleScreenHeight;
+    wire clk, digsel;
     
     assign borderWidth = 4'd8; //width of borders
     assign groundHeight = 4'd12; //height of ground above border
@@ -26,7 +28,7 @@ module top(
     
     //wires/buses that need to be above the first time they are called
     wire [9:0] playerXPos;
-    wire [7:0] appleRipeness;
+    wire [7:0] appleRipeness, startFall;
     wire appleVisible;
     
     
@@ -48,11 +50,19 @@ module top(
     assign rightApple = 10'd300;
     assign appleRowXOffset = 10'd60;
 
-
+// FSM running a lot of the timing for the game mechanics
+    FSM FSM(
+        .clk(clk),
+        .btnC(btnC),
+        .frameStart(frameStart),
+        .lives(lives), // TIE THIS INTO SCOREBOARD WHEN FINISHED
+        .picked(), //TIE THIS INTO PICKER WHEN FINISHED
+        .gameStatus(gameStatus),
+        .startFall(startFallS) //TIE THIS TO THE 8 APPLES BELOW WHEN THEY ARE PRESENT
+    );
     
     
 // VGAclks as described by the manual
-    wire clk, digsel;
     //clk is now 25Mhz
     //digsel is only for ringcounter
     labVGA_clks not_so_slow (.clkin(clkin), .greset(btnU), .clk(clk), .digsel(digsel));
@@ -110,7 +120,7 @@ module top(
         .btnL(btnL),
         .btnR(btnR),
         .frameStart(frameStart),
-        .gameStatus(2'b01),
+        .gameStatus(gameStatus),
         .playerXPos(playerXPos),
         .visibleScreenWidth(visibleScreenWidth),
         .borderWidth(borderWidth),
@@ -143,7 +153,7 @@ module top(
         .clk(clk), 
         .frameStart(frameStart), 
         .startFall(btnD),
-        .gameStatus(2'b01), //fill with actual game status from FSM later
+        .gameStatus(gameStatus),
         .playerXPos(playerXPos), 
         .appleXPos(leftApple),
         .appleStartYPos(appleRowTop),
