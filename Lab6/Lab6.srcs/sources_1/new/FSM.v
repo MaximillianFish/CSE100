@@ -3,7 +3,7 @@
 module FSM( //Mealy FSM since its output is on the transition when button pressed
     input clk, btnC, frameStart,
     input [1:0] lives, // player starts with 4, but do golden apples in the extra credit go above this value? should I add another bit?
-    input [7:0] picked, //need to finish picker file
+    input [7:0] picked,
     output [1:0] gameStatus, 
     output [7:0] startFall // takes picker file input and times it for the apples themselves
     );
