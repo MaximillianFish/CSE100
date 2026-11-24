@@ -11,22 +11,22 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="16,999,842.295 ns"></ZoomStartTime>
-      <ZoomEndTime time="17,000,031.541 ns"></ZoomEndTime>
-      <Cursor1Time time="17,000,000.000 ns"></Cursor1Time>
+      <ZoomStartTime time="15,351.982615 us"></ZoomStartTime>
+      <ZoomEndTime time="15,396.550513 us"></ZoomEndTime>
+      <Cursor1Time time="17,000.000000 us"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="162"></NameColumnWidth>
-      <ValueColumnWidth column_width="113"></ValueColumnWidth>
+      <NameColumnWidth column_width="79"></NameColumnWidth>
+      <ValueColumnWidth column_width="75"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="41" />
+   <WVObjectSize size="47" />
    <wave_markers>
-      <marker label="" time="27792000" />
+      <marker label="" time="33592000" />
+      <marker label="" time="33585782" />
    </wave_markers>
    <wvobject type="array" fp_name="/test_lab6_sync/GUT/SERRORS">
       <obj_property name="ElementShortName">SERRORS[31:0]</obj_property>
       <obj_property name="ObjectShortName">SERRORS[31:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject type="logic" fp_name="/test_lab6_sync/HS">
       <obj_property name="ElementShortName">HS</obj_property>
@@ -44,13 +44,33 @@
       <obj_property name="ElementShortName">VSync</obj_property>
       <obj_property name="ObjectShortName">VSync</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="/test_lab6_sync/clkin">
-      <obj_property name="ElementShortName">clkin</obj_property>
-      <obj_property name="ObjectShortName">clkin</obj_property>
-   </wvobject>
    <wvobject type="array" fp_name="/test_lab6_sync/RUT/RGBERRORS">
       <obj_property name="ElementShortName">RGBERRORS[31:0]</obj_property>
       <obj_property name="ObjectShortName">RGBERRORS[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/UUT/VGA_Timing/inActive">
+      <obj_property name="ElementShortName">inActive</obj_property>
+      <obj_property name="ObjectShortName">inActive</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/RUT/activeH">
+      <obj_property name="ElementShortName">activeH</obj_property>
+      <obj_property name="ObjectShortName">activeH</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/RUT/activeV">
+      <obj_property name="ElementShortName">activeV</obj_property>
+      <obj_property name="ObjectShortName">activeV</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/UUT/VGA_Timing/currentV">
+      <obj_property name="ElementShortName">currentV[9:0]</obj_property>
+      <obj_property name="ObjectShortName">currentV[9:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/test_lab6_sync/UUT/VGA_Timing/currentH">
+      <obj_property name="ElementShortName">currentH[9:0]</obj_property>
+      <obj_property name="ObjectShortName">currentH[9:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/RUT/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
    </wvobject>
    <wvobject type="logic" fp_name="/test_lab6_sync/btnC">
       <obj_property name="ElementShortName">btnC</obj_property>
@@ -187,5 +207,9 @@
    <wvobject type="array" fp_name="/test_lab6_sync/HEIGHT">
       <obj_property name="ElementShortName">HEIGHT[31:0]</obj_property>
       <obj_property name="ObjectShortName">HEIGHT[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/test_lab6_sync/RUT/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
    </wvobject>
 </wave_config>
