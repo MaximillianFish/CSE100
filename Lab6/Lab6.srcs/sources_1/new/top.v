@@ -17,7 +17,7 @@ module top(
     wire [1:0] gameStatus;
     wire [3:0] playerSize, borderWidth, groundHeight, appleSize;
     wire [9:0] visibleScreenWidth, visibleScreenHeight;
-    wire clk, digsel, frameStart;
+    wire clk, digsel, frameStart, appleCaught, appleHitGround;
     
     assign borderWidth = 4'd8; //width of borders
     assign groundHeight = 4'd12; //height of ground above border
@@ -28,8 +28,9 @@ module top(
     
     //wires/buses that need to be above the first time they are called
     wire [9:0] playerXPos;
-    wire [7:0] appleRipeness, startFall;
+    wire [7:0] appleRipeness, startFall, score;
     wire appleVisible;
+    wire [2:0] lives;
     
     
         //two rows, offset from eachother
@@ -77,6 +78,14 @@ module top(
         .startFall(startFallS) //TIE THIS TO THE 8 APPLES BELOW WHEN THEY ARE PRESENT
     );
     
+// scoreBoard, keeps track of lives and player score
+    scoreBoard scoreBoard(
+        .clk(clk),
+        .appleHitGround(appleHitGround), 
+        .appleCaught(appleCaught),
+        .lives(lives),
+        .score(score)
+        );
     
  
 // FULL VGA DISPLAY    
@@ -171,8 +180,8 @@ module top(
         .appleYPos(appleYPos), 
         .ripeness(appleRipeness),
         .visible(appleVisible),
-        .caught(), 
-        .hitGround());
+        .caught(appleCaught), 
+        .hitGround(appleHitGround));
         
         //ripeness, visible, appleYPos, caught, hitGround all need to be unique to each apple. 
 //    apple apple1(

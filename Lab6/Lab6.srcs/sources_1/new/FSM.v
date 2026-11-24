@@ -2,10 +2,10 @@
 
 module FSM( //Mealy FSM since its output is on the transition when button pressed
     input clk, btnC, frameStart,
-    input [1:0] lives, // player starts with 4, but do golden apples in the extra credit go above this value? should I add another bit?
+    input [2:0] lives, // player starts with 4, but do golden apples in the extra credit go above this value? should I add another bit?
     input [7:0] picked,
     output [1:0] gameStatus, 
-    output [7:0] startFall // takes picker file input and times it for the apples themselves
+    output [7:0] startFall
     );
     
 // setting the game status
@@ -14,7 +14,7 @@ module FSM( //Mealy FSM since its output is on the transition when button presse
     wire [1:0] gameStatusD;
     assign gameStatusD = ((gameStatus[0] == gameStatus[1]) &  (gameStatus[1] == 1)) ? 2'b00 ://checking for 11 value, which is invalid and resets the game to paused
                          (btnC & (gameStatus == 2'b00)) ? 2'b01 : //checking for paused state and button press, then goes into playing state
-                         ((gameStatus == 2'b01) & (lives == 2'b00)) ? 2'b10 ://checking for game and no lives, goes into dead if both are true
+                         ((gameStatus == 2'b01) & (lives == 2'b000)) ? 2'b10 ://checking for game and no lives, goes into dead if both are true
                          {gameStatus[1],gameStatus[0]}; //stays at whatever gameStatus currently is if nothing is happening
     
     //FF to make it syncronous
