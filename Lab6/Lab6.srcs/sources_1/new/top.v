@@ -14,7 +14,7 @@ module top(
     
 // All of the major varaibles
     //wire 
-    wire [3:0] playerSize, borderWidth, groundHeight;
+    wire [3:0] playerSize, borderWidth, groundHeight, appleSize;
     wire [9:0] visibleScreenWidth, visibleScreenHeight;
     
     assign borderWidth = 4'd8; //width of borders
@@ -22,9 +22,13 @@ module top(
     assign playerSize = 4'd10; //size of player square
     assign visibleScreenWidth = 12'd640;
     assign visibleScreenHeight = 12'd480;
+    assign appleSize = 4'd10;
     
     //wires/buses that need to be above the first time they are called
-    wire [9:0] playerXPos;
+    wire [9:0] playerXPos, appleYPos, appleXPos;
+    wire [7:0] appleRipeness;
+    wire appleVisible;
+    assign appleXPos = 10'd230;
     
 
 
@@ -71,13 +75,15 @@ module top(
         .currentYPos(currentY),
         .borderWidth(borderWidth),
         .groundHeight(groundHeight),
-    //    .appleYPos(appleYPos), 
-    //    .appleColor(appleColor),
-    //    .appleVisible(appleVisible),
+        .appleXPos(appleXPos),
+        .appleYPos(appleYPos),
+        .appleRipeness(appleRipeness),
+        .appleVisible(appleVisible),
         .colorToScreen(colorToScreen),
         .visibleScreenWidth(visibleScreenWidth),
         .visibleScreenHeight(visibleScreenHeight),
-        .playerSize(playerSize)); 
+        .playerSize(playerSize),
+        .appleSize(appleSize)); 
     
 
 
@@ -85,16 +91,29 @@ module top(
     player player(
         .clk(clk), 
         .btnL(btnL),
-        .btnR(btnR),
+        .btnR(1'b1),
         .frameStart(frameStart),
-        //input [1:0] gameStatus,
-        .gameStatus(2'b00),
+        .gameStatus(2'b01),
         .playerXPos(playerXPos),
         .visibleScreenWidth(visibleScreenWidth),
         .borderWidth(borderWidth),
         .playerSize(playerSize)
         );
     
+// one apple
+    apple apple0(
+        .clk(clk), 
+        .frameStart(frameStart), 
+        .startFall(btnD),
+        .gameStatus(2'b01),
+        .playerXPos(playerXPos), 
+        .appleXPos(10'd230),
+        .appleYPos(appleYPos), 
+        .ripeness(appleRipeness),
+        .visible(appleVisible)
+//        .caught(), 
+//        .hitGround()
+    );
     
     
     
