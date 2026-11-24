@@ -29,6 +29,24 @@ module top(
     wire [7:0] appleRipeness;
     wire appleVisible;
     
+    
+        //two rows, offset from eachother
+    wire [9:0] appleRowTop, appleRowBottom;
+    wire [9:0] leftApple, middleLeftApple, middleRightApple, rightApple;
+    wire [9:0] appleRowXOffset;
+    
+    wire [9:0] appleYPos;
+
+    
+    //y positions of apples starting locations
+    assign appleRowTop = 10'd260;
+    assign appleRowBottom = 10'd190;
+    //x positions of apples starting locations 
+    assign leftApple = 10'd110;
+    assign middleLeftApple = 10'd170;
+    assign middleRightApple = 10'd240;
+    assign rightApple = 10'd300;
+    assign appleRowXOffset = 10'd60;
 
 
     
@@ -74,7 +92,7 @@ module top(
         .currentYPos(currentY),
         .borderWidth(borderWidth),
         .groundHeight(groundHeight),
-        .appleXPos(appleXPos),
+        .appleXPos(leftApple), // changing to bigger bus with all the apples later
         .appleYPos(appleYPos),
         .appleRipeness(appleRipeness),
         .appleVisible(appleVisible),
@@ -100,22 +118,24 @@ module top(
         );
     
 // all 8 apples
-    //two rows, offset from eachother
-    wire [9:0] appleRowTop, appleRowBottom;
-    wire [9:0] leftApple, middleLeftApple, middleRightApple, rightApple;
-    wire [9:0] appleRowXOffset;
+    //moved all above temporarily while sorting out layout for file
+//    //two rows, offset from eachother
+//    wire [9:0] appleRowTop, appleRowBottom;
+//    wire [9:0] leftApple, middleLeftApple, middleRightApple, rightApple;
+//    wire [9:0] appleRowXOffset;
     
-    wire [9:0] appleYPos, appleXPos;
+//    wire [9:0] appleYPos;
 
-    assign appleXPos = 10'd230;
     
-    assign appleRowTop = 10'd260;
-    assign appleRowBottom = 10'd190;
-    assign leftApple = 10'd110;
-    assign middleLeftApple = 10'd170;
-    assign middleRightApple = 10'd240;
-    assign rightApple = 10'd300;
-    assign appleRowXOffset = 10'd60;
+//    //y positions of apples starting locations
+//    assign appleRowTop = 10'd260;
+//    assign appleRowBottom = 10'd190;
+//    //x positions of apples starting locations 
+//    assign leftApple = 10'd110;
+//    assign middleLeftApple = 10'd170;
+//    assign middleRightApple = 10'd240;
+//    assign rightApple = 10'd300;
+//    assign appleRowXOffset = 10'd60;
     
     
     //apples themselves
