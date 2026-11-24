@@ -1,0 +1,54 @@
+`timescale 1ns / 1ps
+
+
+
+
+module player(
+    input clk, btnL, btnR, frameStart,
+    input [1:0] gameStatus,
+    output [9:0] playerXPos, //This is the upper left corner of the player
+    
+    input [9:0] visibleScreenWidth, //start at 1, not 0
+    input [3:0] borderWidth,
+    input [3:0] playerSize
+    );
+    
+//players conditional location
+    wire [9:0] playerXPosConditional;
+    wire [9:0] incrementingPos;
+    wire [9:0] decrementingPos;
+    wire playerXPosWithinBorder;
+    
+    assign playerXPosWithinBorder = ~( (playerXPos >= (visibleScreenWidth-borderWidth-playerSize)) | (playerXPos <= borderWidth) );
+    assign incrementingPos = (playerXPosWithinBorder) ? (playerXPos + 1) : playerXPos; //becuase of the border check, the + never exceeds bus width
+    assign decrementingPos = (playerXPosWithinBorder) ? (playerXPos - 1) : playerXPos; //becuase of the border check, the - never exceeds bus width
+    
+    
+            //############################################# This clamps movement in both directions when hit wall, need to free one direction###########################
+    assign playerXPosConditional = (gameStatus == 0) ? 10'd300 : //defaulting to x=300 if in paused state
+                                   btnR ? incrementingPos : //checks if btnL is pressed
+                                   btnL ? decrementingPos : //checks if btnR is pressed
+                                   playerXPos; //stays put if nothing was pressed
+    
+    
+//syncronus player position FF
+    //only move on new frame, CE tied to frameStart
+    FDRE #(.INIT(1'b0)) playerXposFF0 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[0]), .Q(playerXPos[0]));
+    FDRE #(.INIT(1'b0)) playerXposFF1 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[1]), .Q(playerXPos[1]));
+    FDRE #(.INIT(1'b0)) playerXposFF2 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[2]), .Q(playerXPos[2]));
+    FDRE #(.INIT(1'b0)) playerXposFF3 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[3]), .Q(playerXPos[3]));
+    FDRE #(.INIT(1'b0)) playerXposFF4 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[4]), .Q(playerXPos[4]));
+    FDRE #(.INIT(1'b0)) playerXposFF5 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[5]), .Q(playerXPos[5]));
+    FDRE #(.INIT(1'b0)) playerXposFF6 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[6]), .Q(playerXPos[6]));
+    FDRE #(.INIT(1'b0)) playerXposFF7 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[7]), .Q(playerXPos[7]));
+    FDRE #(.INIT(1'b0)) playerXposFF8 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[8]), .Q(playerXPos[8]));
+    FDRE #(.INIT(1'b0)) playerXposFF9 (.C(clk), .R(1'b0), .CE(frameStart), .D(playerXPosConditional[9]), .Q(playerXPos[9]));
+    
+    
+    
+    
+    
+    
+    
+    
+endmodule

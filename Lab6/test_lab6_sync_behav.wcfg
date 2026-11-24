@@ -11,13 +11,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="280.330000 us"></ZoomStartTime>
-      <ZoomEndTime time="329.832273 us"></ZoomEndTime>
-      <Cursor1Time time="17,000.000000 us"></Cursor1Time>
+      <ZoomStartTime time="19.833333334 ms"></ZoomStartTime>
+      <ZoomEndTime time="36.833333334 ms"></ZoomEndTime>
+      <Cursor1Time time="34.000000000 ms"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="161"></NameColumnWidth>
-      <ValueColumnWidth column_width="154"></ValueColumnWidth>
+      <ValueColumnWidth column_width="149"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="47" />
    <wave_markers>
