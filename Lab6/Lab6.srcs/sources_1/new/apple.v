@@ -4,18 +4,17 @@
 module apple(
     input clk, frameStart, startFall,
     input [1:0] gameStatus,
-    input [9:0] playerXPos, appleXPos,
+    input [9:0] playerXPos, appleXPos, appleStartYPos,
     output [9:0] appleYPos,
     output [7:0] ripeness,
     output visible, caught, hitGround
     );
     
 // constants
-    wire [9:0] startY, playerY, groundY;
+    wire [9:0] playerY, groundY;
     wire [7:0] ripeMax, flashMax;
     wire [3:0] appleSize;
     assign appleSize = 4'd10; 
-    assign startY = 10'd160; //tree
     assign playerY = 10'd450; //top of player
     assign groundY = 10'd460; //top of ground
     assign ripeMax = 8'd240; //240 frames to become ripe, 4 seconds
@@ -62,7 +61,7 @@ module apple(
                        ((phase == flashPhase) & tick & (flashCount == 0)) ? ripePhase : //flashing phase and done flashing, start ripening
                        phase; //no phase transition
     //incrementing YPos with each frame as its falling
-    assign appleYNext = resetApple ? startY : //if reset bring apple back to initial Y pos
+    assign appleYNext = resetApple ? appleStartYPos : //if reset bring apple back to initial Y pos
                         ((phase == fallPhase) & tick) ? appleY + 10'd1 : //if falling and theres a tick, increment position down by 1
                          appleY; //otherwise stay in same place
     //incrementing ripeness with each frame

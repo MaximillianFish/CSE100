@@ -25,10 +25,9 @@ module top(
     assign appleSize = 4'd10;
     
     //wires/buses that need to be above the first time they are called
-    wire [9:0] playerXPos, appleYPos, appleXPos;
+    wire [9:0] playerXPos;
     wire [7:0] appleRipeness;
     wire appleVisible;
-    assign appleXPos = 10'd230;
     
 
 
@@ -91,7 +90,7 @@ module top(
     player player(
         .clk(clk), 
         .btnL(btnL),
-        .btnR(1'b1),
+        .btnR(btnR),
         .frameStart(frameStart),
         .gameStatus(2'b01),
         .playerXPos(playerXPos),
@@ -100,20 +99,54 @@ module top(
         .playerSize(playerSize)
         );
     
-// one apple
+// all 8 apples
+    //two rows, offset from eachother
+    wire [9:0] appleRowTop, appleRowBottom;
+    wire [9:0] leftApple, middleLeftApple, middleRightApple, rightApple;
+    wire [9:0] appleRowXOffset;
+    
+    wire [9:0] appleYPos, appleXPos;
+
+    assign appleXPos = 10'd230;
+    
+    assign appleRowTop = 10'd260;
+    assign appleRowBottom = 10'd190;
+    assign leftApple = 10'd110;
+    assign middleLeftApple = 10'd170;
+    assign middleRightApple = 10'd240;
+    assign rightApple = 10'd300;
+    assign appleRowXOffset = 10'd60;
+    
+    
+    //apples themselves
     apple apple0(
         .clk(clk), 
         .frameStart(frameStart), 
         .startFall(btnD),
-        .gameStatus(2'b01),
+        .gameStatus(2'b01), //fill with actual game status from FSM later
         .playerXPos(playerXPos), 
-        .appleXPos(10'd230),
+        .appleXPos(leftApple),
+        .appleStartYPos(appleRowTop),
         .appleYPos(appleYPos), 
         .ripeness(appleRipeness),
-        .visible(appleVisible)
-//        .caught(), 
-//        .hitGround()
-    );
+        .visible(appleVisible),
+        .caught(), 
+        .hitGround());
+        
+        //ripeness, visible, appleYPos, caught, hitGround all need to be unique to each apple. 
+    apple apple1(
+        .clk(clk), 
+        .frameStart(frameStart), 
+        .startFall(btnD),
+        .gameStatus(2'b01), //fill with actual game status from FSM later
+        .playerXPos(playerXPos), 
+        .appleXPos(middleLeftApple),
+        .appleStartYPos(appleRowTop),
+        .appleYPos(appleYPos), 
+        .ripeness(appleRipeness),
+        .visible(appleVisible),
+        .caught(), 
+        .hitGround());
     
     
     
