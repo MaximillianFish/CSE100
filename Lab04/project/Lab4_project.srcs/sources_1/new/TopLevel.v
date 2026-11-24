@@ -57,8 +57,8 @@ module top (
     
     // 2sec and 4sec
     //These work by setting the initial countdown value for time_counter to either 8 or 16. Then it counts down from there at 4Hz
-    assign two_secs = (count == 6'd8);
-    assign four_secs = (count == 6'd0);
+    assign two_secs = (count == 6'd8); ################################# HERE ####################
+    assign four_secs = (count == 6'd0); ############################# HERE #################
 
 //LSFR for the T and (maybe) R values
     wire [7:0] RNG_out;
