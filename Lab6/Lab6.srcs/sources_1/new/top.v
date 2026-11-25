@@ -57,18 +57,14 @@ module top(
     labVGA_clks not_so_slow (.clkin(clkin), .greset(btnU), .clk(clk), .digsel(digsel));
 
 // hex7seg only displays in decimal though
-    hex7seg tensSeg(
-    .gameStatus(gameStatus),
-    .N(score[7:4]),
-    .Seg(seg),
-    .dp(dp)
-    );
-    
-    hex7seg onesSeg(
-    .gameStatus(gameStatus),
-    .N(score[3:0]),
-    .Seg(seg),
-    .dp(dp)
+    sevenSegDisplay display(
+        .clk(clk), 
+        .digsel(digsel),
+        .gameStatus(gameStatus), 
+        .score(score),
+        .an(an), 
+        .seg(seg), 
+        .dp(dp)
     );
     
 
