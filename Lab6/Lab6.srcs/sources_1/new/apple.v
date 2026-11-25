@@ -48,7 +48,7 @@ module apple(
                      (playerY < appleYPos + appleSize);
 
     assign caught = (phase == fallPhase) & overlap;
-    assign hitGround = (phase == fallPhase) & (appleYPos + appleSize >= groundY);
+    assign hitGround = (phase == fallPhase) & ~overlap & (appleYPos + appleSize >= groundY);
     assign resetApple = caught | hitGround;
     
     
@@ -56,7 +56,7 @@ module apple(
     
 // next state with the priority order baked in
     //basically an FSM chaning apple phases on certain inputs. Mealy state machine becuase phaseNext (the output) changes on transitions
-    assign phaseNext = ((phase == ripePhase) & tick & startFall & ripe) ? fallPhase : //fully ripe and startfall is called, go to fall phase
+    assign phaseNext = ((phase == ripePhase) & startFall & ripe) ? fallPhase : //fully ripe and startfall is called, go to fall phase
                        ((phase == fallPhase) & tick & resetApple) ? flashPhase : //falling and resetApple is called, go to flash phase
                        ((phase == flashPhase) & tick & (flashCount == 0)) ? ripePhase : //flashing phase and done flashing, start ripening
                        phase; //no phase transition

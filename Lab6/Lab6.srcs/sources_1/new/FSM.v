@@ -14,7 +14,7 @@ module FSM( //Mealy FSM since its output is on the transition when button presse
     wire [1:0] gameStatusD;
     assign gameStatusD = ((gameStatus[0] == gameStatus[1]) &  (gameStatus[1] == 1)) ? 2'b00 ://checking for 11 value, which is invalid and resets the game to paused
                          (btnC & (gameStatus == 2'b00)) ? 2'b01 : //checking for paused state and button press, then goes into playing state
-                         ((gameStatus == 2'b01) & (lives == 2'b000)) ? 2'b10 ://checking for game and no lives, goes into dead if both are true
+                         ((gameStatus == 2'b01) & (lives == 3'b000)) ? 2'b10 ://checking for game and no lives, goes into dead if both are true
                          {gameStatus[1], gameStatus[0]}; //stays at whatever gameStatus currently is if nothing is happening
     
     //FF to make it syncronous
@@ -32,8 +32,8 @@ module FSM( //Mealy FSM since its output is on the transition when button presse
     assign topOf4Sec = 8'd240; //240 frames takes 4 seconds to run through at 60fps
     assign fourSecCountdownD = (fourSecs) ? topOf4Sec : //if its been 4 seconds, reset back to top value to count down from
                                (frameStart & (gameStatus==2'b01)) ? fourSecCountdown-1 : //checks for new frame then counts down one time. Dont need to worry about overflow bit since it should reset before its limits
-                               fourSecCountdownD; //if its not a new frame, do nothing 
-    assign fourSecs = (fourSecCountdown <= 0) ? 1'b1 : 1'b0; //shoot high for the time where the countdown reached 4 seconds. Checking < as well for saftey
+                               fourSecCountdown; //if its not a new frame, do nothing 
+    assign fourSecs = (fourSecCountdown <= 9'b111111111) ? 1'b1 : 1'b0; //shoot high for the time where the countdown reached 4 seconds. Checking < as well for saftey. Checking against 1111... so it fires on the same frame as when it goes to 0
                 //tehcnically fourSecs is conditional here, but the fourSecCountdown is "sudo-syncronous" with framestart, so fourSecs acts sudo-syncronus here too.
         
         
