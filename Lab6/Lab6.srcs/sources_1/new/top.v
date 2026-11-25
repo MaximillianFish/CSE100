@@ -89,7 +89,7 @@ module top(
         .lives(lives), // TIE THIS INTO SCOREBOARD WHEN FINISHED
         .picked(picked),
         .gameStatus(gameStatus),
-        .startFall(startFallS) //TIE THIS TO THE 8 APPLES BELOW WHEN THEY ARE PRESENT
+        .startFall(startFall) //TIE THIS TO THE 8 APPLES BELOW WHEN THEY ARE PRESENT
     );
     
 // scoreBoard, keeps track of lives and player score
@@ -187,7 +187,7 @@ module top(
     apple apple0(
         .clk(clk), 
         .frameStart(frameStart), 
-        .startFall(btnD),
+        .startFall(btnD), // set to .startFall(startFall[0]) after TA demo
         .gameStatus(gameStatus),
         .playerXPos(playerXPos), 
         .appleXPos(leftApple),

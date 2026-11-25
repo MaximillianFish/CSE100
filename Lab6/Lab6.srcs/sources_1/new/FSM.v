@@ -39,13 +39,14 @@ module FSM( //Mealy FSM since its output is on the transition when button presse
         
     //using the 4second timer to send the drop signal
     // startFall's FF's. One hot for simplicity. Checking its a new frame and its been four seconds
-    FDRE #(.INIT(1'b0)) startFallFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & picked[0]), .Q(startFall[0]));
-    FDRE #(.INIT(1'b0)) startFallFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & picked[1]), .Q(startFall[1]));
-    FDRE #(.INIT(1'b0)) startFallFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & picked[2]), .Q(startFall[2]));
-    FDRE #(.INIT(1'b0)) startFallFF3 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & picked[3]), .Q(startFall[3]));
-    FDRE #(.INIT(1'b0)) startFallFF4 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & picked[4]), .Q(startFall[4]));
-    FDRE #(.INIT(1'b0)) startFallFF5 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & picked[5]), .Q(startFall[5]));
-    FDRE #(.INIT(1'b0)) startFallFF6 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & picked[6]), .Q(startFall[6]));
+    FDRE #(.INIT(1'b0)) startFallFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd0)), .Q(startFall[0]));
+    FDRE #(.INIT(1'b0)) startFallFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd1)), .Q(startFall[1]));
+    FDRE #(.INIT(1'b0)) startFallFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd2)), .Q(startFall[2]));
+    FDRE #(.INIT(1'b0)) startFallFF3 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd3)), .Q(startFall[3]));
+    FDRE #(.INIT(1'b0)) startFallFF4 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd4)), .Q(startFall[4]));
+    FDRE #(.INIT(1'b0)) startFallFF5 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd5)), .Q(startFall[5]));
+    FDRE #(.INIT(1'b0)) startFallFF6 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd6)), .Q(startFall[6]));
+    FDRE #(.INIT(1'b0)) startFallFF7 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd7)), .Q(startFall[7])); 
 
     
     
