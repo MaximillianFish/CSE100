@@ -15,7 +15,7 @@ module FSM( //Mealy FSM since its output is on the transition when button presse
     assign gameStatusD = ((gameStatus[0] == gameStatus[1]) &  (gameStatus[1] == 1)) ? 2'b00 ://checking for 11 value, which is invalid and resets the game to paused
                          (btnC & (gameStatus == 2'b00)) ? 2'b01 : //checking for paused state and button press, then goes into playing state
                          ((gameStatus == 2'b01) & (lives == 2'b000)) ? 2'b10 ://checking for game and no lives, goes into dead if both are true
-                         {gameStatus[1],gameStatus[0]}; //stays at whatever gameStatus currently is if nothing is happening
+                         {gameStatus[1], gameStatus[0]}; //stays at whatever gameStatus currently is if nothing is happening
     
     //FF to make it syncronous
     FDRE #(.INIT(1'b0)) gameStatus0 (.C(clk), .R(1'b0), .CE(1'b1), .D(gameStatusD[0]), .Q(gameStatus[0]));

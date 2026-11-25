@@ -21,8 +21,10 @@
 
 
 module hex7seg(
+    input [1:0] gameStatus,
     input [3:0] N,
-    output [6:0] Seg
+    output [6:0] Seg,
+    output dp
     );
 
 // Segments tied to logic
@@ -48,7 +50,7 @@ module hex7seg(
     //G to logic function
     assign Seg[6] = (N[3]&N[2]&~N[1]&~N[0])|(~N[3]&N[2]&N[1]&N[0])|(~N[3]&~N[2]&~N[1]&~N[0])|(~N[3]&~N[2]&~N[1]&N[0]);
 
-
+    assign dp = (gameStatus == 2'b10) ? 1'b0 : 1'b1; //checking if in dead state. Active Low
 
 endmodule
 

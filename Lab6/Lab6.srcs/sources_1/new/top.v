@@ -56,7 +56,21 @@ module top(
     //digsel is only for ringcounter
     labVGA_clks not_so_slow (.clkin(clkin), .greset(btnU), .clk(clk), .digsel(digsel));
 
-
+// hex7seg only displays in decimal though
+    hex7seg tensSeg(
+    .gameStatus(gameStatus),
+    .N(score[7:4]),
+    .Seg(seg),
+    .dp(dp)
+    );
+    
+    hex7seg onesSeg(
+    .gameStatus(gameStatus),
+    .N(score[3:0]),
+    .Seg(seg),
+    .dp(dp)
+    );
+    
 
 //Picker for the apples, just lab4's LFSR with the speed restricted to once per frame, not full 25MHz
     wire [7:0] picked;
@@ -84,7 +98,8 @@ module top(
         .appleHitGround(appleHitGround), 
         .appleCaught(appleCaught),
         .lives(lives),
-        .score(score)
+        .score(score),
+        .frameStart(frameStart)
         );
     
  
