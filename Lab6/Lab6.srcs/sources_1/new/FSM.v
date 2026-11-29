@@ -29,16 +29,25 @@ module FSM( //Mealy FSM since its output is on the transition when button presse
     // its a one frame high signal. Taking the vibe from my apple.v file where it counts down the amount of frames to act as the 4 second timer
     wire [8:0] topOf4Sec, fourSecCountdownD, fourSecCountdown;
     wire fourSecs;
-    assign topOf4Sec = 8'd240; //240 frames takes 4 seconds to run through at 60fps
-    assign fourSecCountdownD = (fourSecs) ? topOf4Sec : //if its been 4 seconds, reset back to top value to count down from
-                               (frameStart & (gameStatus==2'b01)) ? fourSecCountdown-1 : //checks for new frame then counts down one time. Dont need to worry about overflow bit since it should reset before its limits
+    assign topOf4Sec = 9'd240; //240 frames takes 4 seconds to run through at 60fps 
+    assign fourSecCountdownD = (fourSecCountdown == 9'd0) ? topOf4Sec : //if its been 4 seconds, reset back to top value to count down from
+                               (frameStart & (gameStatus==2'b01)) ? fourSecCountdown-1 : //checks for new frame then counts down one time
                                fourSecCountdown; //if its not a new frame, do nothing 
-    assign fourSecs = (fourSecCountdown <= 9'b111111111) ? 1'b1 : 1'b0; //shoot high for the time where the countdown reached 4 seconds. Checking < as well for saftey. Checking against 1111... so it fires on the same frame as when it goes to 0
-                //tehcnically fourSecs is conditional here, but the fourSecCountdown is "sudo-syncronous" with framestart, so fourSecs acts sudo-syncronus here too.
+    assign fourSecs = (fourSecCountdown == 9'd1); //high on the frameStart that decrements 1 to 0
+    //4sec FF's for actual syncronus countdown. Somehow missed this before so the counter was useless
+    FDRE #(.INIT(1'b0)) fourSecFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[0]), .Q(fourSecCountdown[0]));
+    FDRE #(.INIT(1'b0)) fourSecFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[1]), .Q(fourSecCountdown[1]));
+    FDRE #(.INIT(1'b0)) fourSecFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[2]), .Q(fourSecCountdown[2]));
+    FDRE #(.INIT(1'b0)) fourSecFF3 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[3]), .Q(fourSecCountdown[3]));
+    FDRE #(.INIT(1'b1)) fourSecFF4 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[4]), .Q(fourSecCountdown[4]));
+    FDRE #(.INIT(1'b1)) fourSecFF5 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[5]), .Q(fourSecCountdown[5]));
+    FDRE #(.INIT(1'b1)) fourSecFF6 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[6]), .Q(fourSecCountdown[6]));
+    FDRE #(.INIT(1'b1)) fourSecFF7 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[7]), .Q(fourSecCountdown[7]));
+    FDRE #(.INIT(1'b0)) fourSecFF8 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecCountdownD[8]), .Q(fourSecCountdown[8]));
         
         
     //using the 4second timer to send the drop signal
-    // startFall's FF's. One hot for simplicity. Checking its a new frame and its been four seconds
+// startFall's FF's. One hot for simplicity. Checking its a new frame and its been four seconds
     FDRE #(.INIT(1'b0)) startFallFF0 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd0)), .Q(startFall[0]));
     FDRE #(.INIT(1'b0)) startFallFF1 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd1)), .Q(startFall[1]));
     FDRE #(.INIT(1'b0)) startFallFF2 (.C(clk), .R(1'b0), .CE(1'b1), .D(fourSecs & frameStart & (picked[2:0] == 3'd2)), .Q(startFall[2]));
