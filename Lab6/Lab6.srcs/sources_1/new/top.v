@@ -145,7 +145,7 @@ module top(
         );
     
 // apples
-    module bankOfApples(
+    bankOfApples bankOfApples(
         .clk(clk),
         .frameStart(frameStart),
         .gameStatus(gameStatus),
@@ -155,7 +155,7 @@ module top(
         .appleYBus(appleYBus),
         .appleRipenessBus(appleRipenessBus),
         .appleVisibleBus(appleVisibleBus),
-        ..caught(caught),
+        .caught(caught),
         .hitGround(hitGround));
     
     
