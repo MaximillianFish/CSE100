@@ -17,8 +17,9 @@ module player(
     wire [9:0] decrementingPos;
     wire canMoveRight, canMoveLeft;
     
-    assign canMoveRight = (playerXPos < (visibleScreenWidth - borderWidth - playerSize)); 
-    assign canMoveLeft  = (playerXPos > borderWidth);
+    //checks for game still playable (gameStatus 10 is dead)
+    assign canMoveRight = (gameStatus != 2'b10) & (playerXPos < (visibleScreenWidth - borderWidth - playerSize)); 
+    assign canMoveLeft  = (gameStatus != 2'b10) & (playerXPos > borderWidth);
     assign incrementingPos = canMoveRight ? (playerXPos + 1) : playerXPos; //becuase of the border check, the + never exceeds bus width
     assign decrementingPos = canMoveLeft ? (playerXPos - 1) : playerXPos; //becuase of the border check, the - never exceeds bus width
 

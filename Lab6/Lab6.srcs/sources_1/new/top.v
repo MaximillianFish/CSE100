@@ -183,7 +183,8 @@ module top(
     apple apple0(
         .clk(clk), 
         .frameStart(frameStart), 
-        .startFall(btnD), // set to .startFall(startFall[0]) after TA demo
+//        .startFall(btnD), // set to .startFall(startFall[0]) after TA demo
+        .startFall(startFall[0]),
         .gameStatus(gameStatus),
         .playerXPos(playerXPos), 
         .appleXPos(leftApple),
