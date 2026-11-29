@@ -26,7 +26,7 @@ module bankOfApples(
     assign middleLeftApple = 10'd170;
     assign middleRightApple = 10'd240;
     assign rightApple = 10'd300;
-    assign appleRowXOffset = 10'd60; //need to keep in mind adding this to the x pos to ensure it doesnt go over by 1 bit. with picked values its fine
+    assign appleRowXOffset = 10'd40; //need to keep in mind adding this to the x pos to ensure it doesnt go over by 1 bit. with picked values its fine
 
 
 // all of the individual apples
