@@ -17,7 +17,7 @@ module top(
     wire [1:0] gameStatus;
     wire [3:0] playerSize, borderWidth, groundHeight, appleSize;
     wire [9:0] visibleScreenWidth, visibleScreenHeight;
-    wire clk, digsel, frameStart, appleCaught, appleHitGround;
+    wire clk, digsel, frameStart, caught, hitGround;
     
     assign borderWidth = 4'd8; //width of borders
     assign groundHeight = 4'd12; //height of ground above border
@@ -28,28 +28,14 @@ module top(
     
     //wires/buses that need to be above the first time they are called
     wire [9:0] playerXPos;
-    wire [7:0] appleRipeness, startFall, score;
+    wire [7:0] appleVisibleBus, startFall, score;
+    wire [63:0] appleRipenessBus;
+    wire [79:0] appleXBus, appleYBus;
     wire appleVisible;
     wire [2:0] lives;
     
     
-        //two rows, offset from eachother
-    wire [9:0] appleRowTop, appleRowBottom;
-    wire [9:0] leftApple, middleLeftApple, middleRightApple, rightApple;
-    wire [9:0] appleRowXOffset;
-    
-    wire [9:0] appleYPos;
 
-    
-    //y positions of apples starting locations
-    assign appleRowTop = 10'd260;
-    assign appleRowBottom = 10'd190;
-    //x positions of apples starting locations 
-    assign leftApple = 10'd110;
-    assign middleLeftApple = 10'd170;
-    assign middleRightApple = 10'd240;
-    assign rightApple = 10'd300;
-    assign appleRowXOffset = 10'd60;
 
 // Clock, used for everything. VGAclks as described by the manual
     //clk is now 25Mhz
@@ -82,17 +68,17 @@ module top(
         .clk(clk),
         .btnC(btnC),
         .frameStart(frameStart),
-        .lives(lives), // TIE THIS INTO SCOREBOARD WHEN FINISHED
+        .lives(lives),
         .picked(picked),
         .gameStatus(gameStatus),
-        .startFall(startFall) //TIE THIS TO THE 8 APPLES BELOW WHEN THEY ARE PRESENT
+        .startFall(startFall)
     );
     
 // scoreBoard, keeps track of lives and player score
     scoreBoard scoreBoard(
         .clk(clk),
-        .appleHitGround(appleHitGround), 
-        .appleCaught(appleCaught),
+        .appleHitGround(hitGround), 
+        .appleCaught(caught),
         .lives(lives),
         .score(score),
         .frameStart(frameStart)
@@ -158,57 +144,19 @@ module top(
         .playerSize(playerSize)
         );
     
-// all 8 apples
-    //moved all above temporarily while sorting out layout for file
-//    //two rows, offset from eachother
-//    wire [9:0] appleRowTop, appleRowBottom;
-//    wire [9:0] leftApple, middleLeftApple, middleRightApple, rightApple;
-//    wire [9:0] appleRowXOffset;
-    
-//    wire [9:0] appleYPos;
-
-    
-//    //y positions of apples starting locations
-//    assign appleRowTop = 10'd260;
-//    assign appleRowBottom = 10'd190;
-//    //x positions of apples starting locations 
-//    assign leftApple = 10'd110;
-//    assign middleLeftApple = 10'd170;
-//    assign middleRightApple = 10'd240;
-//    assign rightApple = 10'd300;
-//    assign appleRowXOffset = 10'd60;
-    
-    
-    //apples themselves
-    apple apple0(
-        .clk(clk), 
-        .frameStart(frameStart), 
-//        .startFall(btnD), // set to .startFall(startFall[0]) after TA demo
-        .startFall(startFall[0]),
+// apples
+    module bankOfApples(
+        .clk(clk),
+        .frameStart(frameStart),
         .gameStatus(gameStatus),
-        .playerXPos(playerXPos), 
-        .appleXPos(leftApple),
-        .appleStartYPos(appleRowTop),
-        .appleYPos(appleYPos), 
-        .ripeness(appleRipeness),
-        .visible(appleVisible),
-        .caught(appleCaught), 
-        .hitGround(appleHitGround));
-        
-        //ripeness, visible, appleYPos, caught, hitGround all need to be unique to each apple. 
-//    apple apple1(
-//        .clk(clk), 
-//        .frameStart(frameStart), 
-//        .startFall(btnD),
-//        .gameStatus(2'b01), //fill with actual game status from FSM later
-//        .playerXPos(playerXPos), 
-//        .appleXPos(middleLeftApple),
-//        .appleStartYPos(appleRowTop),
-//        .appleYPos(appleYPos), 
-//        .ripeness(appleRipeness),
-//        .visible(appleVisible),
-//        .caught(), 
-//        .hitGround());
+        .playerXPos(playerXPos),
+        .startFall(startFall),
+        .appleXBus(appleXBus),
+        .appleYBus(appleYBus),
+        .appleRipenessBus(appleRipenessBus),
+        .appleVisibleBus(appleVisibleBus),
+        ..caught(caught),
+        .hitGround(hitGround));
     
     
     
