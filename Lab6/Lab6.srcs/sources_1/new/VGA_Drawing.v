@@ -55,7 +55,7 @@ module VGA_Drawing(
   
     // Drawing apple 1
     wire [3:0] appleRed1, appleGreen1;
-    assign appleRed1 = appleRipenessBus[15:8];
+    assign appleRed1 = appleRipenessBus[15:12];
     assign appleGreen1 = ~appleRed1;
     wire [11:0] applePixelColor1;
     assign applePixelColor1 = {4'b0000, appleGreen1, appleRed1};
@@ -68,7 +68,7 @@ module VGA_Drawing(
 
     // Drawing apple 2
     wire [3:0] appleRed2, appleGreen2;
-    assign appleRed2 = appleRipenessBus[23:16];
+    assign appleRed2 = appleRipenessBus[23:20];
     assign appleGreen2 = ~appleRed2;
     wire [11:0] applePixelColor2;
     assign applePixelColor2 = {4'b0000, appleGreen2, appleRed2};
@@ -81,7 +81,7 @@ module VGA_Drawing(
 
     // Drawing apple 3
     wire [3:0] appleRed3, appleGreen3;
-    assign appleRed3 = appleRipenessBus[31:24];
+    assign appleRed3 = appleRipenessBus[31:28];
     assign appleGreen3 = ~appleRed3;
     wire [11:0] applePixelColor3;
     assign applePixelColor3 = {4'b0000, appleGreen3, appleRed3};
@@ -94,7 +94,7 @@ module VGA_Drawing(
 
     // Drawing apple 4
     wire [3:0] appleRed4, appleGreen4;
-    assign appleRed4 = appleRipenessBus[39:32];
+    assign appleRed4 = appleRipenessBus[39:36];
     assign appleGreen4 = ~appleRed4;
     wire [11:0] applePixelColor4;
     assign applePixelColor4 = {4'b0000, appleGreen4, appleRed4};
@@ -107,7 +107,7 @@ module VGA_Drawing(
 
     // Drawing apple 5
     wire [3:0] appleRed5, appleGreen5;
-    assign appleRed5 = appleRipenessBus[47:40];
+    assign appleRed5 = appleRipenessBus[47:44];
     assign appleGreen5 = ~appleRed5;
     wire [11:0] applePixelColor5;
     assign applePixelColor5 = {4'b0000, appleGreen5, appleRed5};
@@ -120,7 +120,7 @@ module VGA_Drawing(
 
     // Drawing apple 6
     wire [3:0] appleRed6, appleGreen6;
-    assign appleRed6 = appleRipenessBus[55:48];
+    assign appleRed6 = appleRipenessBus[55:52];
     assign appleGreen6 = ~appleRed6;
     wire [11:0] applePixelColor6;
     assign applePixelColor6 = {4'b0000, appleGreen6, appleRed6};
@@ -133,7 +133,7 @@ module VGA_Drawing(
 
     // Drawing apple 7
     wire [3:0] appleRed7, appleGreen7;
-    assign appleRed7 = appleRipenessBus[63:56];
+    assign appleRed7 = appleRipenessBus[63:60];
     assign appleGreen7 = ~appleRed7;
     wire [11:0] applePixelColor7;
     assign applePixelColor7 = {4'b0000, appleGreen7, appleRed7};
